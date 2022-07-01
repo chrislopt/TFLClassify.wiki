@@ -2,4 +2,4 @@ Bienvenido/a a la wiki de Find Cat
 ### **_Find cat_** 🐱
 es una aplicación cuyo propósito es que se utilice por los encargados de refugios de gatos para poder llevar un control de estos, con información referente a su historial médico, perfil y otras particularidades propias de cada uno.
 
-## Contenido
+### Contenido
