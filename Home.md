@@ -1,1 +1,1 @@
-Bienvenido/a a la wiki de Find Pets 🐶🐱!
+Bienvenido/a a la wiki de Find Cat 🐱!
