@@ -5,4 +5,4 @@ es una aplicación cuyo propósito es que se utilice por los encargados de refug
 ### Contenido
 [1.Manual de usuario](https://github.com/chrislopt/TFLClassify/wiki/Manual-de-usuario)
 
-[2.Manual Tecnico](https://github.com/chrislopt/TFLClassify/wiki/Manual-de-usuario)
+[2.Manual Tecnico](https://github.com/chrislopt/TFLClassify/wiki/Manual-Tecnico)
