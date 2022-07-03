@@ -57,35 +57,35 @@ No se necesita ningún hardware en particular: todo se puede completar con Googl
 Las dependencias e imports en el notebook de Google Colab son:
 
 
-!pip install -q tflite-model-maker
-!sudo apt-get install libportaudio2
-!pip install sounddevice
-import sounddevice as sd
-from tflite_model_maker import image_classifier
-from tflite_model_maker.image_classifier import DataLoader
+`!pip install -q tflite-model-maker`
+`!sudo apt-get install libportaudio2`
+`!pip install sounddevice`
+`import sounddevice as sd`
+`from tflite_model_maker import image_classifier`
+`from tflite_model_maker.image_classifier import DataLoader`
 
 
 #### 2.2 Dependencias en el proyecto Android 
 En la aplicación mobil se importaran las siguientes librerias
 
-import org.tensorflow.lite.examples.classification.activities.RazaActivity
-import org.tensorflow.lite.examples.classification.ml.CatsModel
-import org.tensorflow.lite.examples.classification.ui.RecognitionAdapter
-import org.tensorflow.lite.examples.classification.util.YuvToRgbConverter
-import org.tensorflow.lite.examples.classification.viewmodel.Recognition
-import org.tensorflow.lite.examples.classification.viewmodel.RecognitionListViewModel
-import org.tensorflow.lite.gpu.CompatibilityList
-import org.tensorflow.lite.support.image.TensorImage
-import org.tensorflow.lite.support.model.Model
+`import org.tensorflow.lite.examples.classification.activities.RazaActivity`
+`import org.tensorflow.lite.examples.classification.ml.CatsModel`
+`import org.tensorflow.lite.examples.classification.ui.RecognitionAdapter`
+`import org.tensorflow.lite.examples.classification.util.YuvToRgbConverter`
+`import org.tensorflow.lite.examples.classification.viewmodel.Recognition`
+`import org.tensorflow.lite.examples.classification.viewmodel.RecognitionListViewModel`
+`import org.tensorflow.lite.gpu.CompatibilityList`
+`import org.tensorflow.lite.support.image.TensorImage`
+`import org.tensorflow.lite.support.model.Model`
 
 
 
 
 Y en el graddle de la app del proyecto se deben importar
 
-implementation 'org.tensorflow:tensorflow-lite-support:0.1.0-rc1'
-implementation 'org.tensorflow:tensorflow-lite-gpu:2.3.0'
-implementation 'org.tensorflow:tensorflow-lite-metadata:0.1.0-rc1'
+`implementation 'org.tensorflow:tensorflow-lite-support:0.1.0-rc1'`
+`implementation 'org.tensorflow:tensorflow-lite-gpu:2.3.0'`
+`implementation 'org.tensorflow:tensorflow-lite-metadata:0.1.0-rc1'`
 
 
 O su respectiva versión superior
@@ -98,47 +98,47 @@ Previamente subido el .zip de las imagenes con el dataset modificado de Gatos de
 Sincronizar drive en google colab
 
 
-from google.colab import drive 
-drive.mount('/content/drive')
+`from google.colab import drive `
+`drive.mount('/content/drive')`
 
 
 Descomprimir la carpeta con las imágenes
 
-!unzip "/content/drive/MyDrive/Notas de Play Libros/images.zip" -d "/content" 
+`!unzip "/content/drive/MyDrive/Notas de Play Libros/images.zip" -d "/content" `
 
 
 Ubicar image_path con la ruta de nuestra carpeta descomprimida
 
-image_path = '/content/images'
+`image_path = '/content/images'`
 
 
 Cargar y dividir en data de entrenamientos y de prueba
 
-data = DataLoader.from_folder(image_path)
-datos_entrenamiento, datos_pruebas = datos['train_data'], datos['test_data']
-data = DataLoader.from_folder(image_path)
-train_data, test_data = data.split(0.9)
+`data = DataLoader.from_folder(image_path)`
+`datos_entrenamiento, datos_pruebas = datos['train_data'], datos['test_data']`
+`data = DataLoader.from_folder(image_path)`
+`train_data, test_data = data.split(0.9)`
 
 
 Luego se utliza el metodo create de la libreria
 
-tflite_model_maker.image_classifier 
+`tflite_model_maker.image_classifier `
 
 y se pasa como parametros el numero de epochs en este caso se entrena con 50 epochs.
 
 
-model = image_classifier.create(train_data, epochs=50)
+`model = image_classifier.create(train_data, epochs=50)`
 
 Se evalua el modelo.
 
-loss, accuracy = model.evaluate(test_data)
+`loss, accuracy = model.evaluate(test_data)`
 
 Se exporta el modelo Tensorflow Lite
 
-model.export(export_dir='.')
+`model.export(export_dir='.')`
 
 Por ultimo, se descarga el modelo entrenado
 
 
-from google.colab import files
-files.download('model.tflite') 
+`from google.colab import files`
+`files.download('model.tflite') `
