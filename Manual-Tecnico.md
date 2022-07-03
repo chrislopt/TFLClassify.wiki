@@ -57,50 +57,56 @@ No se necesita ningún hardware en particular: todo se puede completar con Googl
 Las dependencias e imports en el notebook de Google Colab son:
 
 
-``!pip install -q tflite-model-maker``
+```comand
+!pip install -q tflite-model-maker
 
-``!sudo apt-get install libportaudio2``
+!sudo apt-get install libportaudio2
 
-``!pip install sounddevice``
+!pip install sounddevice
 
-``import sounddevice as sd``
+import sounddevice as sd
 
-``from tflite_model_maker import image_classifier``
+from tflite_model_maker import image_classifier
 
-``from tflite_model_maker.image_classifier import DataLoader``
+from tflite_model_maker.image_classifier import DataLoader
+```
 
 
 #### 2.2 Dependencias en el proyecto Android 
 En la aplicación mobil se importaran las siguientes librerias
 
-`import org.tensorflow.lite.examples.classification.activities.RazaActivity`
+```comand
+import org.tensorflow.lite.examples.classification.activities.RazaActivity
 
-`import org.tensorflow.lite.examples.classification.ml.CatsModel`
+import org.tensorflow.lite.examples.classification.ml.CatsModel
 
-`import org.tensorflow.lite.examples.classification.ui.RecognitionAdapter`
+import org.tensorflow.lite.examples.classification.ui.RecognitionAdapter
 
-`import org.tensorflow.lite.examples.classification.util.YuvToRgbConverter`
+import org.tensorflow.lite.examples.classification.util.YuvToRgbConverter
 
-`import org.tensorflow.lite.examples.classification.viewmodel.Recognition`
+import org.tensorflow.lite.examples.classification.viewmodel.Recognition
 
-`import org.tensorflow.lite.examples.classification.viewmodel.RecognitionListViewModel`
+import org.tensorflow.lite.examples.classification.viewmodel.RecognitionListViewModel
 
-`import org.tensorflow.lite.gpu.CompatibilityList`
+import org.tensorflow.lite.gpu.CompatibilityList
 
-`import org.tensorflow.lite.support.image.TensorImage`
+import org.tensorflow.lite.support.image.TensorImage
 
-`import org.tensorflow.lite.support.model.Model`
+import org.tensorflow.lite.support.model.Model`
+```
 
 
 
 
 Y en el graddle de la app del proyecto se deben importar
 
-`implementation 'org.tensorflow:tensorflow-lite-support:0.1.0-rc1'`
+```kotlin
+implementation 'org.tensorflow:tensorflow-lite-support:0.1.0-rc1'
 
-`implementation 'org.tensorflow:tensorflow-lite-gpu:2.3.0'`
+implementation 'org.tensorflow:tensorflow-lite-gpu:2.3.0'
 
-`implementation 'org.tensorflow:tensorflow-lite-metadata:0.1.0-rc1'`
+implementation 'org.tensorflow:tensorflow-lite-metadata:0.1.0-rc1'
+```
 
 
 O su respectiva versión superior
